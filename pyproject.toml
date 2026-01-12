@@ -1,0 +1,26 @@
+[project]
+name = "nlp-cli"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.1.0",
+    "transformers==4.38.2",
+    "gliner==0.2.2",
+    "sentencepiece==0.1.99",
+    "accelerate==0.25.0",
+    "seqeval==1.2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+
+[project.scripts]
+nlp-cli = "nlp_cli.cli.main:main"
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
